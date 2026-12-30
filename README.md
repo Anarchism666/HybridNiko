@@ -6,17 +6,34 @@
 
 [下載 hybridniko.sh](https://raw.githubusercontent.com/Anarchism666/HybridNiko/main/hybridniko.sh) · [檢視腳本](https://github.com/Anarchism666/HybridNiko/blob/main/hybridniko.sh) · [下載完整專案](https://github.com/Anarchism666/HybridNiko/archive/refs/heads/main.zip)
 
-建議使用 Debian 12／13 或 Ubuntu 22.04／24.04 的 x86_64、arm64 VPS。在自己的家目錄中執行以下指令。若已是 root，請移除最後一行的 `sudo`。缺少 curl 或 CA 憑證時，先執行 `sudo apt-get update && sudo apt-get install -y curl ca-certificates`。
+以 **root** 登入 VPS，在家目錄執行下方指令，然後選 **1 安裝**。
+
+```bash
+curl -fsSL --retry 3 https://raw.githubusercontent.com/Anarchism666/HybridNiko/main/hybridniko.sh -o hybridniko.sh && bash hybridniko.sh
+```
+
+首次安裝會從 **20000–65535** 隨機選一個可用的 TCP 埠。只需在防火牆和雲端安全組放行畫面所示的那一個埠。安裝完成後，輸入以下指令即可開啟管理選單。
+
+```bash
+hybridniko
+```
+
+一般使用者請將安裝指令末尾的 `bash hybridniko.sh` 改為 `sudo bash hybridniko.sh`，安裝後用 `sudo hybridniko` 開啟選單。本文其餘指令中的 `sudo` 在 root 下可省略。
+
+<details>
+<summary>選用另一種安裝方式，先驗證 SHA-256 再執行</summary>
+
+上方單行指令會直接執行下載的腳本。若要先核對 HybridNiko 1.0 的摘要，請改用以下指令。校驗失敗時會停止安裝。
 
 ```bash
 curl -fsSL --retry 3 https://raw.githubusercontent.com/Anarchism666/HybridNiko/main/hybridniko.sh -o hybridniko.sh &&
 echo '40ef3c49678ea20be187dbe2452926466e9d8986eb864356cbc2ff19f9756a87  hybridniko.sh' | sha256sum -c - &&
-sudo bash hybridniko.sh
+bash hybridniko.sh
 ```
 
-校驗通過後選 **1 安裝**。若校驗失敗，請停止執行並核對檔案與此版摘要。安裝程序會讀取腳本本身以建立管理指令，請保留完整檔案執行。
+</details>
 
-首次安裝會從 **20000–65535** 隨機選一個可用的 TCP 埠。只需在防火牆和雲端安全組放行畫面所示的那一個埠。安裝後用 `sudo hybridniko` 開啟選單。
+建議使用 Debian 12／13 或 Ubuntu 22.04／24.04 的 x86_64、arm64 VPS。缺少 curl 或 CA 憑證時，請先以 root 執行 `apt-get update && apt-get install -y curl ca-certificates`。
 
 | 常用操作 | 選單 | 指令 |
 | --- | --- | --- |
