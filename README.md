@@ -160,6 +160,5 @@ python3 test_hybridniko.py --core /absolute/path/to/xray
 
 ## 參考
 
-- [mack-a/v2ray-agent](https://github.com/mack-a/v2ray-agent) 的功能分類與選單流程
 - [Xray-core 發行檔](https://github.com/XTLS/Xray-core/releases) 及 [設定解析原始碼](https://github.com/XTLS/Xray-core/tree/v26.12.22/infra/conf)
 - [REALITY](https://github.com/XTLS/REALITY)、[XHTTP](https://github.com/XTLS/Xray-core/discussions/4113) 與 [分享連結格式](https://github.com/XTLS/Xray-core/discussions/716)
