@@ -1,0 +1,12 @@
+__pycache__/
+*.py[cod]
+.env
+state.json
+config.json
+*.yaml
+*.yml
+*.key
+*.pem
+*.conf
+*.log
+*.zip
